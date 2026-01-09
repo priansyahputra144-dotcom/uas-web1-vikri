@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Transaksi - Simpan Pinjam</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      /* Background gradasi untuk seluruh halaman */
+      background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+      min-height: 100vh;
+    }
+
+    /* Header & Footer */
+    header, footer {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* ===== LOGO ===== */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    /* Konten */
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95); /* semi-transparan */
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    main h2 {
+      color: #2E7D32;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover { background: #388E3C; }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td { border: 1px solid #ddd; }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    th, td { padding: 10px; text-align: center; }
+
+    /* Tombol menu profil/kembali */
+    .btn-container {
+      max-width: 800px;
+      margin: 20px auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-container button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-container button:hover {
+      background: #2E7D32;
+    }
+
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; }
+      .logo-text { font-size: 18px; }
+      main { margin: 20px; }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("formTransaksi");
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let nama = document.getElementById("nama");
+        let jumlah = document.getElementById("jumlah");
+        let kategori = document.getElementById("kategori");
+
+        document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+        let valid = true;
+
+        if (nama.value.trim() === "") {
+          document.getElementById("errorNama").textContent = "Nama transaksi wajib diisi!";
+          valid = false;
+        }
+        if (jumlah.value.trim() === "") {
+          document.getElementById("errorJumlah").textContent = "Jumlah wajib diisi!";
+          valid = false;
+        }
+        if (kategori.value === "") {
+          document.getElementById("errorKategori").textContent = "Kategori wajib dipilih!";
+          valid = false;
+        }
+
+        if (valid) {
+          alert("Transaksi berhasil disimpan!");
+          form.reset();
+        }
+      });
+    });
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+      <span class="logo-text">Simpan Pinjam</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Form Transaksi</h2>
+
+    <form id="formTransaksi">
+      <label>Nama Transaksi</label>
+      <input type="text" id="nama">
+      <div id="errorNama" class="error"></div>
+
+      <label>Jumlah</label>
+      <input type="number" id="jumlah">
+      <div id="errorJumlah" class="error"></div>
+
+      <label>Kategori</label>
+      <select id="kategori">
+        <option value="">--Pilih--</option>
+        <option value="Simpan">Simpan</option>
+        <option value="Pinjam">Pinjam</option>
+      </select>
+      <div id="errorKategori" class="error"></div>
+
+      <button type="submit">Simpan</button>
+    </form>
+
+    <h2>Daftar Transaksi</h2>
+    <table>
+      <tr>
+        <th>Nama Transaksi</th>
+        <th>Jumlah</th>
+        <th>Kategori</th>
+      </tr>
+      <tr>
+        <td>Contoh Simpan</td>
+        <td>500000</td>
+        <td>Simpan</td>
+      </tr>
+    </table>
+  </main>
+
+  <!-- Tombol Menu Profil dan Kembali ke Beranda di atas footer -->
+  <div class="btn-container">
+    <button type="button" onclick="window.location.href='profil.html'">
+      Profil
+    </button>
+    <button type="button" onclick="window.location.href='index.html'">
+      Kembali
+    </button>
+  </div>
+
+  <footer>
+    &copy; 2026 Aplikasi Simpan Pinjam
+  </footer>
+
+</body>
+</html>

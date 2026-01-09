@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil - Simpan Pinjam</title>
+
+  <style>
+    /* Reset sederhana */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      /* Background gradasi */
+      background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+      min-height: 100vh;
+    }
+
+    /* Header & Footer */
+    header, footer {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* ===== LOGO ===== */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Konten */
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95); /* semi-transparan agar teks terbaca */
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    main h2 {
+      color: #2E7D32;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    main p {
+      text-align: justify;
+      margin-bottom: 15px;
+    }
+
+    main ul {
+      margin-left: 20px;
+    }
+
+    /* Tombol navigasi */
+    .nav-buttons {
+      max-width: 800px;
+      margin: 20px auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .nav-buttons button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .nav-buttons button:hover {
+      background: #388E3C;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      .logo-text {
+        font-size: 18px;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+      <span class="logo-text">Simpan Pinjam</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Tentang Aplikasi</h2>
+    <p>Simpan Pinjam adalah sebuah lembaga keuangan bukan bank yang beranggotakan individu
+       atau badan hukum dengan kegiatan utama berupa penghimpunan dana dari anggota dan pemberian pinjaman kepada anggota 
+       untuk mendukung kesejahteraan ekonomi bersama. Koperasi Simpan Pinjam beroperasi berdasarkan prinsip koperasi dengan asas kekeluargaan dan gotong royong untuk mencapai kemandirian ekonomi anggota.
+    </p>
+
+    <p>
+      Aplikasi Simpan Pinjam ini dirancang untuk mempermudah pencatatan transaksi keuangan sederhana
+      seperti simpanan dan pinjaman. Dengan tampilan modern, responsif, dan mudah digunakan, aplikasi ini
+      cocok sebagai showcase portofolio digital Anda.
+    </p>
+
+    <p>Fitur utama aplikasi meliputi:</p>
+    <ul>
+      <li>Form transaksi dengan validasi otomatis</li>
+      <li>Daftar transaksi dalam tabel rapi</li>
+      <li>Halaman login untuk keamanan</li>
+      <li>Layout responsif yang menyesuaikan layar</li>
+    </ul>
+  </main>
+
+  <!-- Tombol navigasi -->
+  <div class="nav-buttons">
+    <button type="button" onclick="window.location.href='login.html'">
+      Halaman Berikutnya
+    </button>
+    <button type="button" onclick="window.location.href='Transaksi.html'">
+      Kembali
+    </button>
+  </div>
+
+  <footer>
+    &copy; 2026 Aplikasi Simpan Pinjam
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Beranda - Simpan Pinjam</title>
+
+  <style>
+    /* Reset sederhana */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      /* Background gradasi untuk seluruh halaman */
+      background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+      min-height: 100vh;
+    }
+
+    /* Header & Footer */
+    header, footer {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* ===== LOGO ===== */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Konten */
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95); /* semi-transparan putih */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    main h1 {
+      color: #2E7D32;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    ol {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    /* Tombol */
+    .btn-next {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn-next:hover {
+      background: #2E7D32;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      .logo-text {
+        font-size: 18px;
+      }
+
+      main {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+      <span class="logo-text">Simpan Pinjam</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Selamat Datang di Aplikasi Simpan Pinjam</h1>
+    <p>Langkah menggunakan aplikasi:</p>
+    <ol>
+      <li>Login ke akun Anda</li>
+      <li>Isi transaksi simpan atau pinjam</li>
+      <li>Lihat daftar transaksi</li>
+      <li>Cek profil aplikasi untuk informasi lebih lanjut</li>
+    </ol>
+
+    <!-- Tombol ke Halaman Berikutnya -->
+    <div style="text-align:center;">
+      <a href="transaksi.html" class="btn-next">Halaman Berikutnya</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Aplikasi Simpan Pinjam
+  </footer>
+
+</body>
+</html>
